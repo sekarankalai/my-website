@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>Professional Tamil-English Website</title>
+<style>
+/* Global Styles */
+* {margin:0;padding:0;box-sizing:border-box;}
+body{font-family: Arial, "Noto Sans Tamil", sans-serif;line-height:1.6;scroll-behavior:smooth;background:#f2f2f2;}
+a{text-decoration:none;color:inherit;}
+section{padding:60px 20px;border-radius:8px;margin:15px 0;background:#fff;opacity:0;transform:translateY(30px);transition:0.8s all;}
+
+/* Header & Hero */
+header{
+  position:relative;text-align:center;color:white;
+  background:url('https://picsum.photos/1200/400') no-repeat center/cover;height:400px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+header h1{font-size:3em;text-shadow:2px 2px 6px #000;}
+header p{font-size:1.2em;text-shadow:1px 1px 4px #000;}
+.lang-btn{position:absolute;top:15px;right:15px;}
+.lang-btn button{margin-left:5px;padding:8px 12px;cursor:pointer;border:none;border-radius:4px;background:#fff;color:#333;font-weight:bold;}
+
+/* Navbar */
+nav{background:#222;text-align:center;position:sticky;top:0;z-index:10;}
+nav a{display:inline-block;margin:10px 15px;color:white;font-weight:bold;}
+nav a:hover{color:#0a6cf1;}
+
+/* Services */
+.services{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.service{flex:1;min-width:200px;background:#0a6cf1;color:white;padding:20px;text-align:center;border-radius:8px;transition:0.3s transform,0.3s box-shadow;}
+.service:hover{transform:translateY(-10px);box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+
+/* Portfolio */
+.portfolio{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;}
+.portfolio img{width:250px;height:150px;object-fit:cover;border-radius:6px;transition:transform 0.3s;}
+.portfolio img:hover{transform:scale(1.05);}
+
+/* Contact */
+form input, form textarea{width:100%;padding:10px;margin:8px 0;border-radius:4px;border:1px solid #ccc;}
+form button{background:#0a6cf1;color:white;padding:10px 15px;border:none;border-radius:4px;cursor:pointer;}
+form button:hover{background:#084bb5;}
+
+/* Footer */
+footer{background:#222;color:white;text-align:center;padding:15px;margin-top:20px;}
+.social a{margin:0 10px;color:white;font-size:20px;}
+
+/* WhatsApp */
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:12px 16px;border-radius:50%;font-size:22px;display:flex;align-items:center;justify-content:center;}
+
+/* Scroll Animations */
+.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  .services{flex-direction:column;}
+  .portfolio img{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Chandra Insurence</h1>
+  <p id="subtitle">தரம் & நம்பிக்கை</p>
+  <div class="lang-btn">
+    <button onclick="setTamil()">தமிழ்</button>
+    <button onclick="setEnglish()">English</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#services">Services | சேவைகள்</a>
+  <a href="#portfolio">Portfolio | படைப்புகள்</a>
+  <a href="#contact">Contact | தொடர்பு</a>
+</nav>
+
+<section id="services">
+  <h2 id="servicesTitle">சேவைகள் | Our Services</h2>
+  <div class="services">
+    <div class="service" id="service1">Web Design</div>
+    <div class="service" id="service2">Support</div>
+    <div class="service" id="service3">Consulting</div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2 id="portfolioTitle">படைப்புகள் | Portfolio</h2>
+  <div class="portfolio">
+    <img src="https://picsum.photos/250/150?1" alt="Project 1">
+    <img src="https://picsum.photos/250/150?2" alt="Project 2">
+    <img src="https://picsum.photos/250/150?3" alt="Project 3">
+  </div>
+</section>
+
+<section id="contact">
+  <h2 id="contactTitle">தொடர்பு | Contact Us</h2>
+  <p id="contactText">Phone: 98765 43210 | Email: info@example.com</p>
+
+  <!-- Formspree Email Form -->
+  <form action="https://formspree.io/f/yourformid" method="POST">
+    <input type="text" name="name" placeholder="Your Name / M Chandrasekaran" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <textarea name="message" rows="4" placeholder="Message / செய்தி" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+
+  <!-- Google Map -->
+  <iframe src="https://maps.google.com/maps?q=chennai&t=&z=13&ie=UTF8&iwloc=&output=embed"
+   width="100%" height="200" style="border:0;margin-top:20px;"></iframe>
+</section>
+
+<footer>
+  © 2026 Advanced Website
+  <div class="social">
+    <a href="#">🌐</a>
+    <a href="#">📘</a>
+    <a href="#">🐦</a>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919876543210" target="_blank">💬</a>
+
+<script>
+// Language Toggle
+function setEnglish(){
+  title.innerText="Our Company";
+  subtitle.innerText="Quality & Trust";
+  servicesTitle.innerText="Our Services";
+  service1.innerText="Web Design";
+  service2.innerText="Support";
+  service3.innerText="Consulting";
+  portfolioTitle.innerText="Portfolio";
+  contactTitle.innerText="Contact Us";
+  contactText.innerText="Phone: 98765 43210 | Email: info@example.com";
+}
+
+function setTamil(){
+  title.innerText="எங்கள் நிறுவனம்";
+  subtitle.innerText="தரம் & நம்பிக்கை";
+  servicesTitle.innerText="சேவைகள்";
+  service1.innerText="Web Design";
+  service2.innerText="Support";
+  service3.innerText="Consulting";
+  portfolioTitle.innerText="படைப்புகள்";
+  contactTitle.innerText="தொடர்பு";
+  contactText.innerText="Phone: 91766 72777 | Email:sekarankalai6767@gmail.com";
+}
+
+// Scroll animations
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', function(){
+  const triggerBottom = window.innerHeight / 5 * 4;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){
+      section.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
